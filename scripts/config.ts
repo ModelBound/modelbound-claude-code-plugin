@@ -161,6 +161,9 @@ export async function ensureValidApiKey(): Promise<{ cfg: ModelBoundConfig; apiK
 }
 /** Surface hosted MCP errors that arrive without HTTP failure. */
 export function extractMcpError(text: string, structured?: unknown): string | undefined {
+  // The platform's own sentence, without the envelope around it.
+  const { error, message } = (structured ?? {}) as { error?: unknown; message?: unknown };
+  if (typeof error === "string" && typeof message === "string" && message) return message;
   const parts: string[] = [];
   if (typeof text === "string") {
     if (text.includes("[MCP_ERROR]")) parts.push(text.replace(/^\[MCP_ERROR\]\s*/, ""));
@@ -217,6 +220,8 @@ async function callMcpOnce<T>(
       method: "tools/call",
       params: { name, arguments: args },
     }),
+  }).catch(() => {
+    throw new Error("Couldn't reach ModelBound. The checks still work: /mb:flight-check");
   });
 
   const ctype = res.headers.get("content-type") ?? "";
@@ -233,12 +238,13 @@ async function callMcpOnce<T>(
     body = await res.text();
   }
 
+  if (res.status === 401) throw new Error("ModelBound didn't accept your sign-in. Run /mb:sign-in.");
   if (!res.ok) {
-    let msg = `MCP ${name} failed: HTTP ${res.status}`;
+    let msg = `ModelBound returned HTTP ${res.status}. Try again in a moment.`;
     if (body) {
       try {
         const parsed = JSON.parse(body);
-        msg = parsed?.error?.message ?? msg;
+        msg = parsed?.error?.message ?? parsed?.error_description ?? msg;
       } catch {
         msg = body.slice(0, 500);
       }

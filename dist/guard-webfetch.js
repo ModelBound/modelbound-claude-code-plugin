@@ -4,7 +4,7 @@ import {
 } from "./chunk-LYV6H5IW.js";
 import {
   loadConfig
-} from "./chunk-OO4VYGMW.js";
+} from "./chunk-UYBH5B63.js";
 
 // scripts/guard-webfetch.ts
 var PRIVATE_RE = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|169\.254\.)/;

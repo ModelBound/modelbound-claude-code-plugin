@@ -8,10 +8,10 @@ import {
   resolveSkillId,
   setWorkspaceContext,
   slugFromPath
-} from "./chunk-HARHG2NN.js";
+} from "./chunk-RBRSZD5Y.js";
 import "./chunk-S5DLGVNZ.js";
 import "./chunk-3W7TYMR3.js";
-import "./chunk-OO4VYGMW.js";
+import "./chunk-UYBH5B63.js";
 export {
   SKILL_PATH_HINTS,
   detectSourceIde,

@@ -123,6 +123,9 @@ async function ensureValidApiKey() {
   return { cfg: { ...cfg, apiKey }, apiKey, check };
 }
 function extractMcpError(text, structured) {
+  const { error, message } = structured ?? {};
+  if (typeof error === "string" && typeof message === "string" && message)
+    return message;
   const parts = [];
   if (typeof text === "string") {
     if (text.includes("[MCP_ERROR]"))
@@ -175,6 +178,8 @@ async function callMcpOnce(cfg, apiKey, name, args) {
       method: "tools/call",
       params: { name, arguments: args }
     })
+  }).catch(() => {
+    throw new Error("Couldn't reach ModelBound. The checks still work: /mb:flight-check");
   });
   const ctype = res.headers.get("content-type") ?? "";
   let body = "";
@@ -185,12 +190,14 @@ async function callMcpOnce(cfg, apiKey, name, args) {
   } else {
     body = await res.text();
   }
+  if (res.status === 401)
+    throw new Error("ModelBound didn't accept your sign-in. Run /mb:sign-in.");
   if (!res.ok) {
-    let msg = `MCP ${name} failed: HTTP ${res.status}`;
+    let msg = `ModelBound returned HTTP ${res.status}. Try again in a moment.`;
     if (body) {
       try {
         const parsed2 = JSON.parse(body);
-        msg = parsed2?.error?.message ?? msg;
+        msg = parsed2?.error?.message ?? parsed2?.error_description ?? msg;
       } catch {
         msg = body.slice(0, 500);
       }

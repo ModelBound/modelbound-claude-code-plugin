@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Print the team's AI resource hierarchy (platform → folder → files) from ModelBound
 ---
 

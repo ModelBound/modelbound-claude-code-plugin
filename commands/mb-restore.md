@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Restore a skill to a previous version (non-destructive)
 argument-hint: <skill-file> <version>
 allowed-tools: Bash(npx:*)

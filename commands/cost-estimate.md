@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Estimate per-session cost across Claude tiers for current context
 ---
 

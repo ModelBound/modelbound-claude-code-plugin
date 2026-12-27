@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Sync a local skill file to cloud (repo-linked UUID)
 tags: [mb]
 argument-hint: <path>

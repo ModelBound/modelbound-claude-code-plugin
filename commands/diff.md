@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Show diff between two skill versions
 tags: [mb]
 argument-hint: <skill-id> [from-version] [to-version]

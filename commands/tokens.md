@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Count tokens across .claude/ and flag over-budget files
 ---
 

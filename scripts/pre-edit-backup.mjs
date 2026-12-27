@@ -23,7 +23,8 @@ const SKILL_PATTERNS = [
   /(^|\/)SKILL\.md$/,
 ];
 
-const looksLikeSkill = (p) => SKILL_PATTERNS.some((re) => re.test(p));
+// Windows paths use backslashes.
+const looksLikeSkill = (p) => SKILL_PATTERNS.some((re) => re.test(p.replaceAll("\\", "/")));
 
 async function readStdin() {
   return await new Promise((resolve) => {

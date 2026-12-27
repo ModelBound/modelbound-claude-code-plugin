@@ -1,34 +1,61 @@
 {
-  "SessionStart": [
-    {
-      "matcher": "*",
-      "command": "node ${CLAUDE_PLUGIN_ROOT}/dist/session-start.js",
-      "description": "ModelBound: set workspace context, optionally auto-sync"
-    }
-  ],
-  "PostToolUse": [
-    {
-      "matcher": "Edit|Write|MultiEdit",
-      "pathPattern": ".modelbound/**|.claude/**|.cursor/rules/**|.kiro/skills/**|.agents/skills/**",
-      "command": "node ${CLAUDE_PLUGIN_ROOT}/dist/post-edit-sync.js",
-      "description": "ModelBound: auto-push skill file edits to cloud"
-    }
-  ],
-  "PreToolUse": [
-    {
-      "matcher": "Edit|Write|MultiEdit",
-      "command": "node ${CLAUDE_PLUGIN_ROOT}/dist/backup.js ${ARGUMENTS}",
-      "description": "ModelBound: pre-edit backup to .mb-backup/"
-    },
-    {
-      "matcher": "Bash",
-      "command": "node ${CLAUDE_PLUGIN_ROOT}/dist/guard-bash.js",
-      "description": "ModelBound: block denylisted bash patterns (rm -rf, curl | sh, etc.)"
-    },
-    {
-      "matcher": "WebFetch",
-      "command": "node ${CLAUDE_PLUGIN_ROOT}/dist/guard-webfetch.js",
-      "description": "ModelBound: block private IPs and non-allow-listed domains"
-    }
-  ]
+  "description": "ModelBound: back up skill files before edits, stop dangerous commands, and sync when signed in.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/dist/session-start.js\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/pre-edit-backup.mjs\"",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/dist/guard-bash.js\"",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "WebFetch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/dist/guard-webfetch.js\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/dist/post-edit-sync.js\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
 }

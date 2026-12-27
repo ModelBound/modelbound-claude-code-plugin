@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Rank installed MCP tools by token cost
 ---
 

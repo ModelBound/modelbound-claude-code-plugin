@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Run ModelBound token optimization on a skill or file. Add --apply to save a new version.
 argument-hint: <slug|path> [--apply] [--strategy balanced|aggressive|structure-only]
 allowed-tools: Bash(npx:*)

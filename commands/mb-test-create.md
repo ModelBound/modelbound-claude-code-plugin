@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Create a saved test case for a skill
 argument-hint: --skill <file> --name "<name>" --prompt "<text>"
 allowed-tools: Bash(npx:*)

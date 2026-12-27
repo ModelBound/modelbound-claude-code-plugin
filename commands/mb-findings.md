@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: List safety and quality findings for a skill
 argument-hint: <skill-file>
 allowed-tools: Bash(npx:*)

@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Run the ModelBound Test & Optimize pipeline on a skill file
 tags: [mb]
 argument-hint: <skill-file> [--stage test_optimize|production|full]

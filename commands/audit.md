@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Scan .claude/ and .mcp.json for secrets, injection patterns, risky MCP URLs
 ---
 

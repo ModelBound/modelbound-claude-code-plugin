@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Authenticate the ModelBound CLI via device-code flow.
 allowed-tools: Bash(npx:*)
 ---

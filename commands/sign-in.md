@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Sign in to ModelBound via your browser
 ---
 

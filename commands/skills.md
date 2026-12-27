@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: List team skills, optionally filtered by platform and ai_type
 argument-hint: [platform] [ai_type]
 ---

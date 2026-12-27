@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Compare two skill versions
 argument-hint: <skill-file> [--from latest] [--to current]
 allowed-tools: Bash(npx:*)

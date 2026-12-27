@@ -9,7 +9,11 @@ permissions:
   contents: write
 
 jobs:
+  # Nothing is released unless every test passes on every system.
+  test:
+    uses: ./.github/workflows/plugin-test.yml
   release:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +26,8 @@ jobs:
             Install in Claude Code:
 
             ```
-            /plugin install ModelBound/modelbound-claude-code-plugin
+            /plugin marketplace add ModelBound/modelbound-claude-code-plugin
+            /plugin install mb@modelbound
             ```
 
-            Docs: https://modelbound.co/connect
+            Docs: https://modelbound.co/open-source

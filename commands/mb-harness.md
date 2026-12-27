@@ -1,18 +1,12 @@
 ---
-description: Check whether a ModelBound skill is cleared to run unattended
-argument-hint: <skill-slug>
+disable-model-invocation: true
+description: Is a skill safe to run unattended? Checks size, tools, limits and self-checks (offline, no account)
+argument-hint: <skill file or folder>
+allowed-tools: Bash(npx:*)
 ---
 
-```bash
-mb harness "$1"
-```
+!`npx -y modelbound@latest harness "$ARGUMENTS"`
 
-Reports pass / warn / fail across the four harness pillars:
+Summarize in two lines: whether the skill is ready, and each thing to fix with its one-line fix. Offer to apply the fixes.
 
-- **Context** — the right instructions, inside budget.
-- **Permissions** — only the tools it needs, writes behind approval.
-- **Guardrails** — sensitive capabilities and spend explicitly bounded.
-- **Verification** — tests, evals and real-world reliability.
-
-A failing gate means the skill is supervised only. The command lists what is
-blocking and how to fix it, and exits non-zero so it can gate CI.
+<!-- Same as /mb:harness. Kept for people who already use it (mb harness). -->

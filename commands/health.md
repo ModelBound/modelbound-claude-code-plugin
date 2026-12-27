@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Check project health scores and token budgets
 tags: [mb]
 ---

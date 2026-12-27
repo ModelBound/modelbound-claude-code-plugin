@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Run the Skill Development Pipeline (Test & Optimize)
 argument-hint: <skill-file> [--stage test_optimize|production|full]
 allowed-tools: Bash(npx:*)

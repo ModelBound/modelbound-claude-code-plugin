@@ -8,4 +8,4 @@ allowed-tools: Bash(npx:*)
 !`npx -y modelbound@latest check ${ARGUMENTS:-.claude/skills}`
 
 Summarize the result in two lines: how many files passed, and the blocking findings (if any) with the one-line fix for each.
-If there are blocking findings, offer to apply the fixes. Mention that Skill Lift (with vs without A/B) is at https://modelbound.co/flight-check.
+If there are blocking findings, offer to apply the fixes.

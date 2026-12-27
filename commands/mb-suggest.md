@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Suggest skill improvements
 argument-hint: <skill-file>
 allowed-tools: Bash(npx:*)

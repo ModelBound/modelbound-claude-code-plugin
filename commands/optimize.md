@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: AI-compact a file via ModelBound; writes <file>.optimized.md
 argument-hint: <file>
 ---

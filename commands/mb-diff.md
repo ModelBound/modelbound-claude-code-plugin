@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Unified diff between two versions of a skill
 argument-hint: <skill-file> <from> [to]
 allowed-tools: Bash(npx:*)

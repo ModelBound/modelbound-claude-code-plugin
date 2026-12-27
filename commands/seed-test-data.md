@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Seed a skill with a test case and pipeline body snapshot (for new skills)
 tags: [mb]
 argument-hint: <skill-file> [--repo org/repo]

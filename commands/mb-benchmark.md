@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Benchmark latency suite for a skill
 argument-hint: <skill-file>
 allowed-tools: Bash(npx:*)

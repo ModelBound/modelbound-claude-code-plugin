@@ -59,10 +59,14 @@ if (!fs.existsSync(commandsDir)) {
 const hooksPath = path.join(root, "hooks/hooks.json");
 const hooks = JSON.parse(fs.readFileSync(hooksPath, "utf8"));
 const distRefs = new Set();
+// Claude Code only loads hooks inside a "hooks" object, each with its own list of commands.
 for (const phase of ["SessionStart", "PostToolUse", "PreToolUse"]) {
-  for (const entry of hooks[phase] ?? []) {
-    const m = String(entry.command ?? "").match(/\$\{CLAUDE_PLUGIN_ROOT\}\/(dist\/[^\s'"]+\.js)/);
-    if (m) distRefs.add(m[1]);
+  const commands = (hooks.hooks?.[phase] ?? []).flatMap((e) => e.hooks ?? []);
+  if (!commands.length) bad(`no ${phase} hooks in the format Claude Code loads`);
+  for (const { type, command } of commands) {
+    const m = String(command).match(/\$\{CLAUDE_PLUGIN_ROOT\}\/([^\s'"]+\.m?js)/);
+    if (type !== "command" || !m) bad(`unreadable ${phase} hook: ${command}`);
+    else distRefs.add(m[1]);
   }
 }
 for (const rel of distRefs) {

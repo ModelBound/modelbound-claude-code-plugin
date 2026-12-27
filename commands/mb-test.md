@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Run skill tests
 argument-hint: <skill-file>
 allowed-tools: Bash(npx:*)

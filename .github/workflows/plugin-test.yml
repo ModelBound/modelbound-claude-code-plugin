@@ -1,18 +1,27 @@
 name: plugin-test
 on:
-  pull_request:
   push:
     branches: [main]
-
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: ["20", "22"]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npm ci --legacy-peer-deps
-      - run: npm run test:e2e:full
-        env:
-          MODELBOUND_API_KEY: ${{ secrets.MODELBOUND_API_KEY }}
+          node-version: ${{ matrix.node }}
+      - run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - run: npm test
+      - run: npm run test:e2e
+      - name: The built files are up to date
+        if: runner.os == 'Linux'
+        run: git diff --exit-code dist

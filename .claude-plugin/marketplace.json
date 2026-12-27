@@ -1,15 +1,25 @@
 {
   "name": "modelbound",
-  "description": "Sync team skills and rules from ModelBound.co into Claude Code, audit token cost, and harden MCP/bash tool use.",
-  "owner": { "name": "ModelBound", "url": "https://modelbound.co" },
+  "description": "Free, open source checks for agent skills.",
+  "owner": {
+    "name": "ModelBound",
+    "url": "https://modelbound.co"
+  },
   "plugins": [
     {
       "name": "mb",
       "source": "./",
-      "description": "Sync ModelBound skills/rules into Claude Code, audit token cost, check skills for safety issues, and guard MCP/bash tool use.",
-      "version": "0.1.1",
+      "description": "Check agent skills for unsafe commands, leaked keys and endless retries inside Claude Code. Backs up skill files before edits and stops dangerous commands.",
+      "version": "0.6.0",
       "category": "productivity",
-      "tags": ["context", "skills", "rules", "tokens", "security", "mcp"]
+      "tags": [
+        "context",
+        "skills",
+        "rules",
+        "tokens",
+        "security",
+        "mcp"
+      ]
     }
   ]
 }

@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Restore a skill to a previous version
 tags: [mb]
 argument-hint: <skill-id> <version-id>

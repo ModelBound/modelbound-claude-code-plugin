@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Seed test case + pipeline body snapshot for a new skill
 argument-hint: --skill <file>
 allowed-tools: Bash(npx:*)

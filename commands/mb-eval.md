@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Eval test suite — list, create, run, and view results for skill eval cases.
 argument-hint: list|create|run|results [flags]
 allowed-tools: Bash(npx:*), Bash(node:*)

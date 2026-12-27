@@ -9,7 +9,7 @@
  *
  * Env:
  *   MODELBOUND_API_KEY — enables cloud phase (npx modelbound + dist/health.js)
- *   PLUGIN_E2E_CLI_VERSION — default 0.3.6 (pinned npx for slash-command parity)
+ *   PLUGIN_E2E_CLI_VERSION — default latest (npx for slash-command parity)
  *
  * Flags:
  *   --skip-validate — skip phase 1 (use after npm test)
@@ -24,7 +24,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
 const COMMANDS = path.join(ROOT, "commands");
 const DIST = path.join(ROOT, "dist");
-const CLI_PIN = process.env.PLUGIN_E2E_CLI_VERSION || "0.3.6";
+const CLI_PIN = process.env.PLUGIN_E2E_CLI_VERSION || "latest";
 
 function loadApiKey() {
   const fromEnv = process.env.MODELBOUND_API_KEY?.trim();
@@ -158,7 +158,6 @@ function phaseHooks() {
   for (const rel of [
     "session-start.js",
     "post-edit-sync.js",
-    "backup.js",
     "guard-bash.js",
     "guard-webfetch.js",
   ]) {
@@ -192,7 +191,7 @@ function phaseHooks() {
       input: JSON.stringify({ tool_input: { url: "http://127.0.0.1/admin" } }),
     }),
     2,
-    (o) => /block/i.test(o),
+    (o) => /ModelBound/.test(o),
   );
   expectExit(
     "guard-webfetch allows public https",
@@ -208,17 +207,10 @@ function phaseHooks() {
   const skillBody = "---\nname: hook-fixture\ndescription: E2E backup hook fixture\n---\n\n# Fixture\n";
   fs.writeFileSync(skillPath, skillBody);
 
-  const backup = path.join(DIST, "backup.js");
-  const backupArg = JSON.stringify([skillPath]);
-  const br = runNode(backup, [backupArg], { cwd: fixture });
-  if (br.status !== 0) {
-    fail("backup.js snapshots skill file", br.stderr || br.stdout);
-  } else {
-    const backups = path.join(fixture, ".mb-backup");
-    const entries = fs.existsSync(backups) ? fs.readdirSync(backups) : [];
-    if (entries.length === 0) fail("backup.js wrote .mb-backup/", "");
-    else ok(`backup.js wrote .mb-backup/ (${entries.length} file)`);
-  }
+  const br = spawnSync(process.execPath, [path.join(ROOT, "scripts/pre-edit-backup.mjs")], { cwd: fixture, encoding: "utf8", input: JSON.stringify({ tool_input: { file_path: skillPath } }) });
+  const saved = path.join(fixture, ".modelbound/backups");
+  if (br.status !== 0 || !fs.existsSync(saved)) fail("a skill file is backed up before an edit", br.stderr || br.stdout);
+  else ok("a skill file is backed up before an edit");
 
   const sessionStart = path.join(DIST, "session-start.js");
   const sr = runNode(sessionStart, [], {

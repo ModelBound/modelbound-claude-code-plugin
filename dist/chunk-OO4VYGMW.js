@@ -13,9 +13,10 @@ var DEFAULTS = {
     bashGuard: true,
     webFetchGuard: true,
     bashDenylist: [
-      "rm\\s+-rf\\s+/",
-      "curl[^|]*\\|\\s*sh",
-      "wget[^|]*\\|\\s*sh",
+      "rm\\s+-(rf|fr)\\s+(/|~|\\$HOME)/?\\*?(\\s|;|&|$)",
+      "rm\\s+-(rf|fr)\\s+/(bin|boot|dev|etc|home|lib|opt|root|sbin|sys|usr|var|Users|System|Library|Applications)/?\\*?(\\s|;|&|$)",
+      "curl[^|]*\\|\\s*(sudo\\s+)?(ba|z)?sh\\b",
+      "wget[^|]*\\|\\s*(sudo\\s+)?(ba|z)?sh\\b",
       ":\\(\\)\\s*\\{",
       "chmod\\s+-R\\s+777"
     ],

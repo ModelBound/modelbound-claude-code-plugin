@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Pull team skills and rules from ModelBound into ./.claude/
 ---
 

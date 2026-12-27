@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Report the run you just finished to ModelBound, tied to the skill you used
 argument-hint: <skill-slug>
 ---
@@ -15,3 +16,5 @@ ModelBound MCP tool `report_run` with:
 Do **not** include prompts, file contents, command output or arguments. Step
 names and outcomes only. Then tell the user it was recorded and that it will
 appear under **Live runs** on the skill.
+
+<!-- Same as /mb:trace. Kept for people who already use it (mb trace). -->

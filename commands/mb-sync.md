@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Sync a local skill file to cloud (repo-linked UUID)
 argument-hint: <path>
 allowed-tools: Bash(npx:*)

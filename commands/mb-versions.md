@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: List versions of a skill (newest first)
 argument-hint: <skill-file>
 allowed-tools: Bash(npx:*)

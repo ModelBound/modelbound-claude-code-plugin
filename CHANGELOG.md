@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.0
+
+### Fixed
+- Current versions of Claude Code did not load the plugin's hooks, so backups, blocked commands and sync did not run. They do now.
+- Install steps match what Claude Code accepts.
+- The blocked-command list no longer stops ordinary deletes such as `rm -rf /tmp/build`.
+- Settings files are never synced, because they can hold keys.
+
+### Added
+- `/mb:harness <file>` works offline with no account.
+- `/mb:profile`, and shorter names for the report, reliability and trace commands.
+- Tests that run every hook, on macOS, Windows and Linux.
+
 ## 0.4.0 — 2026-10-13
 
 ### Added

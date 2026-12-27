@@ -4,7 +4,7 @@ import {
 } from "./chunk-LYV6H5IW.js";
 import {
   loadConfig
-} from "./chunk-OO4VYGMW.js";
+} from "./chunk-UYBH5B63.js";
 
 // scripts/guard-bash.ts
 async function main() {

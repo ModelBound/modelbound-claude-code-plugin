@@ -1,6 +1,6 @@
 {
   "name": "mb",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Check agent skills for unsafe commands, leaked keys and endless retries inside Claude Code. Backs up skill files before edits and stops dangerous commands.",
   "author": {
     "name": "ModelBound",

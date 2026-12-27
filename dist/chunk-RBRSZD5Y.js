@@ -7,7 +7,7 @@ import {
 } from "./chunk-3W7TYMR3.js";
 import {
   callMcpTool
-} from "./chunk-OO4VYGMW.js";
+} from "./chunk-UYBH5B63.js";
 
 // scripts/skill.ts
 import { promises as fs } from "node:fs";

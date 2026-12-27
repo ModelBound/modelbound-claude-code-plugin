@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1
+
+### Fixed
+- When the platform refuses a request or can't be reached, the reason is shown in one sentence.
+
+### Added
+- Tests of the platform commands with a plan, without one, with a rejected key and with no connection.
+
 ## 0.6.0
 
 ### Fixed
